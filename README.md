@@ -682,16 +682,72 @@ Escenario negativo que refleja un estado inválido en la asociación emplea entr
 
 
 
--- fin entregable 2 --
-
 ## 7. Modelo relacional en 3FN
 
-- Relaciones obtenidas al aplicar la transformación del modelo conceptual.
+A partir de la transformación del diagrama de clases UML al modelo relacional, se obtienen las siguientes relaciones normalizadas en Tercera Forma Normal (3FN).
 
+1. Institucion(institucionId, nombre, datosContacto)
+   PK(institucionId)
+   AK(nombre)
+2. Museo(institucionId, colecciones, espaciosExpositivos)
+   PK(institucionId)
+   FK(institucionId)/Institucion
+3. Empresa(institucionId)
+   PK(institucionId)
+   FK(institucionId)/Institucion
+4. Usuario(usuarioId, nombre, dni, perfilProfesional, institucionId)
+   PK(usuarioId)
+   AK(dni)
+   FK(institucionId)/Institucion
+5. Yacimiento(yacimientoId, nombre, localizacion, descripcion)
+   PK(yacimientoId)
+6. Campaña(campañaId, fechaInicio, fechaFin, objetivos, estadoCampaña)
+   PK(campañaId)
+7. ParticipacionCampaña(usuarioId, campañaId)
+   PK(usuarioId, campañaId)
+   FK(usuarioId)/Usuario
+   FK(campañaId)/Campaña
+8. Excavacion(excavacionId, localizacionConcreta, fechaIntervencionInicio, fechaIntervencionFinal, campañaId)
+   PK(excavacionId)
+   FK(campañaId)/Campaña
+9. MaterialExcavacion(materialId, descripcion, cantidadDisponibles, excavacionId)
+   PK(materialId)
+   FK(excavacionId)/Excavacion
+10. Hallazgo(hallazgoId, fechaDescubrimiento, contextoOriginal, excavacionId)
+   PK(hallazgoId)
+   FK(excavacionId)
+11. RestoOseo(restoId, descripcion, ubicacionActual, estadoConservacion, numeroCatalogo, hallazgoId, almacenId)
+   PK(restoId)
+   FK(hallazgoId)/Hallazgo
+   FK(almacenId)/Almacen
+12. ClasificacionTaxonomica(taxonomiaId, nivelTaxonomico, estadoIdentificacion, restoId)
+   PK(taxonomiaId)  
+   FK(restoId)/RestoOseo
+13. Patologia(patologiaId, descripcion, localizacionAnatomica, restoId)
+   PK(patologiaId)
+   FK(restoId)/RestoOseo
+14. medicionBiometrica(medicionId, longitud, altura, datosMetricos, restoId)
+   PK(medicionId)
+   FK(restoId)/RestoOseo
+15. Almacen(almacenId, localizacion, museoId)
+   PK(almacenId)
+   FK(museoId)/Museo
+16. MovimientoAlmacen(movimientoId, fechaEntrada, fechaSalida, descripcionMovimiento, restoId, almacenId)
+   PK(movimientoId)
+   FK(restoId)/RestoOseo
+   FK(almacenId)/Almacen
+17. Exposicion(exposicionId, nombre, fechaInicio, fechaFin, estadoExposicion)
+   PK(exposicionId)
+18. Exposicion_RestoOseo(exposicionId, restoId)
+   PK(exposicionId, restoId)
+   FK(exposicionId)/Exposicion
+   FK(restoId)/RestoOseo
+   
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
-- si se identificaron jerarquías en el MC.
-
+- En las asociaciones 1:* se introduce la clave primaria de la entidad con la multiplicidad 1 como clave ajena en la entidad de multiplicidad *
+- En las asociaciones 1:0..1 se introduce la clave primaria de la entidad de multiplicidad 1 en la de multiplicidad 0..1 como clave ajena
+- En las asociaciones *:* se crean nuevas relaciones cuya clave primaria son las claves primarias de las entidades que forman la asociacion
 
 ### 8. Matriz de trazabilidad MC/SQL (opcional):
 
