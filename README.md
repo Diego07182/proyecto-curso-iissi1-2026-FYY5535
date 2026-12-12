@@ -686,7 +686,7 @@ Escenario negativo que refleja un estado inválido en la asociación emplea entr
 
 A partir de la transformación del diagrama de clases UML al modelo relacional, se obtienen las siguientes relaciones normalizadas en Tercera Forma Normal (3FN).
 
-1. Institucion(institucionId, nombre, datosContacto)
+1. Institucion(institucionId, nombre, telefono)
    PK(institucionId)
    AK(nombre)
 2. Museo(institucionId, colecciones, espaciosExpositivos)
