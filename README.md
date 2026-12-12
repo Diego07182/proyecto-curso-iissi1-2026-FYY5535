@@ -610,7 +610,7 @@ Como administrador de la base de datos, quiero que el sistema pueda admitir un i
 
 ## 5.1. Diagramas de clases UML
 
-<img src="imágenes/DiagramaUML_Paleontología.drawio (1).png" align="center">
+<img src="imágenes/IISSI1_Paleontología.drawio (1).png" align="center">
 
 ## 5.2. Escenarios de prueba
 
