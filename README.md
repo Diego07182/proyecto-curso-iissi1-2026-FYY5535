@@ -610,36 +610,43 @@ Como administrador de la base de datos, quiero que el sistema pueda admitir un i
 
 ## 5.1. Diagramas de clases UML
 
-<img src="imágenes/DiagramaUML_Paleontología.drawio.png" align="center">
+<img src="imágenes/DiagramaUML_Paleontología.drawio (1).png" align="center">
 
 ## 5.2. Escenarios de prueba
 
 ### CP-01: Registro y vinculación exitosa de Yacimiento, Campaña y Excavación
 En este escenario se comprueba la creación y la vinculación correcta de las entidades Yacimiento, Campaña, Excavación y Personal. Se parte de un Yacimiento al que se asocia una Campaña mediante la relación se realiza en, la cual a su vez consta de una Excavación en la que interviene un miembro de Personal con perfil de campo.
+
 <img src="imágenes/CP-01.drawio.png" align="center">
 
 ### CP-02: Rechazo por inconsistencia temporal entre Excavación y Campaña
 Escenario negativo que muestra un estado inválido en la asociación entre las entidades Campaña y Excavación. En el diagrama se enlaza una Excavación a una Campaña cuyas fechas de intervención quedan fuera del intervalo temporal definido para la campaña a la que pertenece.
+
 <img src="imágenes/CP-02.drawio.png" align="center">
 
 ### CP-03: Catalogación de Hallazgo, Resto Óseo, Taxonomía, Patología y Biometría
 En este escenario se muestra el flujo correcto de documentación científica de un descubrimiento. Una Excavación produce un Hallazgo, el cual origina un RestoÓseo al que se vinculan su ClasificaciónTaxonómica, una Patología y una MediciónBiométrica.
+
 <img src="imágenes/CP-03.drawio.png" align="center">
  
 ### CP-04: Rechazo por dimensión biométrica con valor no positivo
 En este escenario observamos un estado inválido en la asociación "tiene" entre RestoÓseo y MediciónBiométrica. Se vincula a un RestoÓseo una instancia de MediciónBiométrica que contiene una longitud con valor negativo, el cual debe de ser positivo.
+
  <img src="imágenes/CP-04.drawio.png" align="center">
 
 ### CP-05: Traslado de pieza entre almacenes y trazabilidad de custodia
 Escenario válido que representa el traslado de un RestoÓseo entre dos instancias de Almacén manteniendo su historial de custodia mediante MovimientoAlmacén. El RestoÓseo enlaza un primer movimiento de salida en el almacén de origen con un segundo movimiento de entrada en el almacén de destino, actualizando su ubicación vigente.
+
  <img src="imágenes/CP-05.drawio.png" align="center">
 
 ### CP-06: Configuración de Exposición, Montaje Estructural y Restos Exhibidos
 En este escenario se representa la organización correcta de una muestra pública mediante las entidades Museo, Exposición, MontajeEstructural y RestoÓseo. Un Museo alberga una Exposición que incluye un MontajeEstructural compuesto por un RestoÓseo cuya ubicación actual corresponde al espacio expositivo.
+
  <img src="imágenes/CP-07.drawio.png" align="center">
 
 ### CP-07: Denegación de modificación de datos institucionales por rol no autorizado
 Escenario negativo que refleja un estado inválido en la asociación emplea entre Excavación y MaterialExcavación. Se vincula a una Excavación una instancia de MaterialExcavación cuyo atributo de cantidad disponible presenta un valor negativo.
+
 <img src="imágenes/CP-08.drawio.png" align="center">
 
 ## 6. Matriz de trazabilidad
