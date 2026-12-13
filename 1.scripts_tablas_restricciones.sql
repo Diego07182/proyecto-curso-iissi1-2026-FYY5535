@@ -73,3 +73,116 @@ CREATE TABLE Excavacion(
 		REFERENCES campaña(campañaId)
 	);
 	
+
+CREATE TABLE MaterialExcavacion(
+	materialId INT NOT NULL,
+	descripcion TEXT,
+	cantidadDisponible INT,
+	excavacionId INT NOT NULL,
+	PRIMARY KEY(materialId),
+	FOREIGN KEY(excavacionId)
+		REFERENCES excavacion(excavacionId),
+	CHECK(cantidadDisponible >= 0)
+	);
+	
+CREATE TABLE Hallazgo(
+	hallazgoId INT NOT NULL,
+	fechaDescubrimiento DATE NOT NULL,
+	contextoOriginal TEXT,
+	excavacionId INT NOT NULL,
+	PRIMARY KEY(hallazgoId),
+	FOREIGN KEY(excavacionId)
+		REFERENCES excavacion(excavacionId)
+	);
+	
+CREATE TABLE Almacen(
+	almacenId INT NOT NULL,
+	localizacion VARCHAR(150),
+	museoId INT NOT NULL,
+	PRIMARY KEY(almacenId),
+	FOREIGN KEY(museoId)
+		REFERENCES museo(institucionId)
+	);
+
+CREATE TABLE RestoOseo(
+	restoId INT NOT NULL,
+	descripcion TEXT,
+	ubicacionActual VARCHAR(150) NOT NULL,
+	estadoConservacion TEXT,
+	numeroCatalogo INT,
+	hallazgoId INT NOT NULL,
+	almacenId INT NOT NULL,
+	PRIMARY KEY(restoId),
+	FOREIGN KEY(hallazgoId)
+		REFERENCES Hallazgo(hallazgoId),
+	FOREIGN KEY(almacenId)
+		REFERENCES Almacen(almacenId),
+	UNIQUE(numeroCatalogo)
+	);
+	
+CREATE TABLE ClasificacionTaxonomica(
+	taxonomiaId INT NOT NULL,
+	nivelTaxonomico VARCHAR(150),
+	estadoIdentificacion ENUM('Provisional', 'Confirmada') NOT NULL,
+	restoId INT NOT NULL,
+	PRIMARY KEY(taxonomiaId),
+	FOREIGN KEY(restoId)
+		REFERENCES restooseo(restoId)
+	);
+	
+CREATE TABLE Patologia(
+	patologiaId INT NOT NULL,
+	descripcion TEXT,
+	localizacionAtomica VARCHAR(100),
+	restoId INT NOT NULL,
+	PRIMARY KEY(patologiaId),
+	FOREIGN KEY(restoId)
+		REFERENCES restooseo(restoId)
+	);
+	
+CREATE TABLE MedicionBiometrica(
+	medicionId INT NOT NULL,
+	longitud VARCHAR(10),
+	altura VARCHAR(10),
+	datosMetricos TEXT,
+	restoId INT NOT NULL,
+	PRIMARY KEY(medicionId),
+	FOREIGN KEY(restoId)
+		REFERENCES restooseo(restoId),
+	CHECK(longitud NOT LIKE '%-%' AND altura NOT LIKE '%-%')
+	);
+	
+CREATE TABLE MovimientoAlmacen(
+	movimientoId INT NOT NULL,
+	fechaEntrada DATE NOT NULL,
+	fechaSalida DATE,
+	descripcionMovimiento VARCHAR(150),
+	restoId INT NOT NULL,
+	almacenId INT NOT NULL,
+	PRIMARY KEY(movimientoId),
+	FOREIGN KEY(restoId)
+		REFERENCES restooseo(restoId),
+	FOREIGN KEY(almacenId)
+		REFERENCES almacen(almacenId),
+	CONSTRAINT fechaIncorrecta CHECK(fechaEntrada < fechaSalida)
+	);
+	
+CREATE TABLE Exposicion(
+	exposicionId INT NOT NULL,
+	nombre VARCHAR(150) NOT NULL,
+	fechaInicio DATE NOT NULL,
+	fechafin DATE,
+	estadoExposicion ENUM('Planificada', 'Activa', 'Finalizada', 'Suspendida'),
+	PRIMARY KEY(exposicionId),
+	CONSTRAINT fechaIncorrecta CHECK(fechaInicio < fechaFin)
+	);
+	
+CREATE TABLE Exposicion_RestoOseo(
+	exposicionId INT NOT NULL,
+	restoId INT NOT NULL,
+	PRIMARY KEY(exposicionId, restoId),
+	FOREIGN KEY(exposicionId)
+		REFERENCES exposicion(exposicionId),
+	FOREIGN KEY(restoId)
+		REFERENCES restooseo(restoId)
+	);
