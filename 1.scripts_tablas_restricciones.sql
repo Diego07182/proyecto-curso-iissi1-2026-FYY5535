@@ -172,7 +172,7 @@ CREATE TABLE Exposicion(
 	nombre VARCHAR(150) NOT NULL,
 	fechaInicio DATE NOT NULL,
 	fechafin DATE,
-	estadoExposicion ENUM('Planificada', 'Activa', 'Finalizada', 'Suspendida'),
+	estadoExposicion ENUM('Planificada', 'Activa', 'Finalizada', 'Suspendida') NOT NULL,
 	PRIMARY KEY(exposicionId),
 	CONSTRAINT fechaIncorrecta CHECK(fechaInicio < fechaFin)
 	);
