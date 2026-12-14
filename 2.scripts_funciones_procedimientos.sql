@@ -11,3 +11,31 @@ Delimiter //
 	  INSERT INTO movimientoalmacen(fechaEntrada, fechaSalida, descripcionMovimiento, restoId, almacenId)
 		  VALUES (nuevaEntrada, NULL, descripcion, resId, almId);
 END//
+
+
+Delimiter //
+CREATE OR REPLACE PROCEDURE 
+	pActualizacionMaterial(id INT, descuento INT, aumento INT)
+BEGIN 
+	DECLARE descuentoNuevo, aumentoNuevo INT;
+	DECLARE material ROW TYPE OF materialexcavacion;
+	SELECT * INTO material
+		FROM materialexcavacion
+		WHERE materialId = id;
+
+	if (descuento IS NOT NULL) then 
+		SET descuentoNuevo = material.cantidadDisponible - descuento;
+		if (descuentoNuevo >= 0) then
+			UPDATE materialexcavacion
+				SET cantidadDisponible = descuentoNuevo
+				WHERE materialId = id;
+		END if;
+	END if;
+	
+	if (aumento IS NOT NULL) then 
+		SET aumentoNuevo = material.cantidadDisponible + aumento;
+		UPDATE materialexcavacion
+			SET cantidadDisponible = aumentoNuevo
+			WHERE materialId = id;
+	END if;
+END//
