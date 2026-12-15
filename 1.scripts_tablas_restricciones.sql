@@ -42,7 +42,7 @@ CREATE TABLE Yacimiento(
 	PRIMARY KEY(yacimientoId)
 	);
 
-CREATE TABLE Campaña(
+CREATE TABLE Campana(
 	campañaId INT NOT NULL,
 	fechaInicio DATE NOT NULL,
 	fechaFin DATE,
@@ -52,14 +52,14 @@ CREATE TABLE Campaña(
 	CONSTRAINT fechaIncorrecta CHECK(fechaInicio < fechaFin)
 	);
 	
-CREATE TABLE ParticipacionCampaña(
+CREATE TABLE ParticipacionCampana(
 	usuarioId INT NOT NULL,
 	campañaId INT NOT NULL,
 	PRIMARY KEY(usuarioId, campañaId),
 	FOREIGN KEY(usuarioId)
 		REFERENCES usuario(usuarioId),
 	FOREIGN KEY(campañaId)
-		REFERENCES campaña(campañaId)
+		REFERENCES campana(campañaId)
 	);
 	
 CREATE TABLE Excavacion(
@@ -70,7 +70,7 @@ CREATE TABLE Excavacion(
 	campañaId INT NOT NULL,
 	PRIMARY KEY(excavacionId),
 	FOREIGN KEY(campañaId)
-		REFERENCES campaña(campañaId)
+		REFERENCES campana(campañaId)
 	);
 	
 
@@ -171,7 +171,7 @@ CREATE TABLE Exposicion(
 	exposicionId INT NOT NULL,
 	nombre VARCHAR(150) NOT NULL,
 	fechaInicio DATE NOT NULL,
-	fechafin DATE,
+	fechafin DATE NOT NULL,
 	estadoExposicion ENUM('Planificada', 'Activa', 'Finalizada', 'Suspendida') NOT NULL,
 	PRIMARY KEY(exposicionId),
 	CONSTRAINT fechaIncorrecta CHECK(fechaInicio < fechaFin)
