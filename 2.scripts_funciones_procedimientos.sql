@@ -22,6 +22,12 @@ BEGIN
 	SELECT * INTO material
 		FROM materialexcavacion
 		WHERE materialId = id;
+		
+	if ((descuento IS NOT NULL AND aumento IS NOT NULL) 
+	OR (descuento IS NULL AND aumento IS NULL) OR descuento < 0 OR aumento < 0) then
+		SIGNAL SQLSTATE '45000'
+		SET MESSAGE_TEXT = 'Debe introducirse solo un descuento o aumento positivo';
+	END if;
 
 	if (descuento IS NOT NULL) then 
 		SET descuentoNuevo = material.cantidadDisponible - descuento;
@@ -29,10 +35,11 @@ BEGIN
 			UPDATE materialexcavacion
 				SET cantidadDisponible = descuentoNuevo
 				WHERE materialId = id;
+		ELSE
+			SIGNAL SQLSTATE '45000'
+			SET MESSAGE_TEXT = 'La nueva cantidad disponible no puede ser negativa';
 		END if;
-	END if;
-	
-	if (aumento IS NOT NULL) then 
+	ELSEIF (aumento IS NOT NULL) then 
 		SET aumentoNuevo = material.cantidadDisponible + aumento;
 		UPDATE materialexcavacion
 			SET cantidadDisponible = aumentoNuevo
