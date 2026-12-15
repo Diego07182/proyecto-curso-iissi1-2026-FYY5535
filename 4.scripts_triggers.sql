@@ -70,4 +70,33 @@ BEGIN
     END IF;
 END//
 
+
+CREATE TRIGGER trg_hallazgos_fecha
+BEFORE UPDATE ON Hallazgo
+FOR EACH ROW
+BEGIN
+    DECLARE v_ini_camp DATE;
+    DECLARE v_fin_camp DATE;
+
+    IF NEW.fechaDescubrimiento > NOW() THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'La fecha de descubrimiento no puede ser posterior a la actual'
+    END IF;
+        
+    SELECT fechaInicio, fechaFin
+    INTO v_ini_camp, v_fin_camp
+    FROM Campaña
+    WHERE campañaId = NEW.campañaId;
+
+     IF v_fin_camp IS NOT NULL AND NEW.fechaDescubrimiento > v_fin_camp THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'La fecha de descubrimiento no podrá ser posterior a la finalización de la intervención correspondiente';
+    END IF;
+
+    IF NEW.fechaDescubrimiento IS NOT NULL AND v_ini_Camp IS NOT NULL
+       AND NEW.fechaDescubrimiento < v_ini_Camp THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'La fecha de descubrimiento no podrá ser anterior al inicio de la campaña en la que se produjo';
+    END IF;
+END
 DELIMITER ;
