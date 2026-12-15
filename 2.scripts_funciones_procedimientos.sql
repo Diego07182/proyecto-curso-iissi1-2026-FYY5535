@@ -46,3 +46,48 @@ BEGIN
 			WHERE materialId = id;
 	END if;
 END//
+
+	
+Delimiter //
+CREATE OR REPLACE PROCEDURE
+	pActualizacionEstadoExposicion()
+BEGIN
+	UPDATE exposicion
+		SET estadoExposicion = 'Finalizada'
+		WHERE estadoExposicion IN ('Planificada', 'Activa')
+		AND CURDATE() > fechaFin;
+	UPDATE exposicion
+		SET estadoExposicion = 'Activa'
+		WHERE estadoExposicion = 'Planificada'
+		AND CURDATE() BETWEEN fechaInicio AND fechaFin;
+END//
+
+
+Delimiter //
+CREATE OR REPLACE PROCEDURE
+	pCampanaAcabada(id INT, fin DATE)
+BEGIN
+	if (CURDATE() > fin) then
+		UPDATE campana
+			SET fechaFin = fin,
+			estadoCampaña = 'Finalizada'
+			WHERE campañaId = id;
+	ELSE 
+		SIGNAL SQLSTATE '45000'
+		SET MESSAGE_TEXT = 'La fecha final debe de ser menor que la fecha actual';
+	END if;
+END//
+
+Delimiter //
+CREATE OR REPLACE PROCEDURE 
+	pExcavacionAcabada(id int, fin date)
+BEGIN 
+	if (CURDATE() > fin) then
+		UPDATE excavacion
+			SET fechaIntervencionFin = fin
+			WHERE excavacionId = id;
+	ELSE 
+		SIGNAL SQLSTATE '45000'
+		SET MESSAGE_TEXT = 'La fecha final debe de ser menor que la fecha actual';
+	END if;
+END//
