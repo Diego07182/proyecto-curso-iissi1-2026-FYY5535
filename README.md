@@ -724,15 +724,15 @@ A partir de la transformación del diagrama de clases UML al modelo relacional, 
    FK(institucionId)/Institucion
 5. Yacimiento(yacimientoId, nombre, localizacion, descripcion)
    PK(yacimientoId)
-6. Campaña(campañaId, fechaInicio, fechaFin, objetivos, estadoCampaña)
+6. Campana(campañaId, fechaInicio, fechaFin, objetivos, estadoCampaña)
    PK(campañaId)
 7. ParticipacionCampaña(usuarioId, campañaId)
    PK(usuarioId, campañaId)
    FK(usuarioId)/Usuario
-   FK(campañaId)/Campaña
+   FK(campañaId)/Campana
 8. Excavacion(excavacionId, localizacionConcreta, fechaIntervencionInicio, fechaIntervencionFinal, campañaId)
    PK(excavacionId)
-   FK(campañaId)/Campaña
+   FK(campañaId)/Campana
 9. MaterialExcavacion(materialId, descripcion, cantidadDisponibles, excavacionId)
    PK(materialId)
    FK(excavacionId)/Excavacion
